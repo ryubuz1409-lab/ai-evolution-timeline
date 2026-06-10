@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI進化タイムライン 2025.1 → 2026.6 | Claude Fable 5への道</title>
+<style>
+  :root{
+    --openai:#10a37f;
+    --google:#4285F4;
+    --claude:#D97757;
+    --manus:#7C5CFC;
+    --genspark:#0EA5A4;
+    --copilot:#0078D4;
+    --ink:#1a1a1a;
+    --sub:#666;
+    --line:#e5e5e5;
+    --bg:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+  /* HERO */
+  header{padding:72px 0 40px;border-bottom:1px solid var(--line);}
+  .kicker{font-size:13px;letter-spacing:.2em;color:var(--sub);text-transform:uppercase;margin-bottom:16px;}
+  h1{font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.3;margin-bottom:16px;}
+  h1 .grad{background:linear-gradient(90deg,#D97757,#7C5CFC);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lead{font-size:16px;color:var(--sub);max-width:680px;}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;padding:40px 0;border-bottom:1px solid var(--line);}
+  .stat{padding:20px;border:1px solid var(--line);border-radius:12px;}
+  .stat .num{font-size:32px;font-weight:800;line-height:1.2;}
+  .stat .lbl{font-size:13px;color:var(--sub);margin-top:4px;}
+
+  /* FILTER */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;padding:28px 0 8px;position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid var(--line);}
+  .fbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--sub);transition:.15s;}
+  .fbtn:hover{border-color:#bbb;}
+  .fbtn.active{color:#fff;border-color:transparent;}
+  .fbtn.all.active{background:var(--ink);}
+  .fbtn.openai.active{background:var(--openai);}
+  .fbtn.google.active{background:var(--google);}
+  .fbtn.claude.active{background:var(--claude);}
+  .fbtn.manus.active{background:var(--manus);}
+  .fbtn.genspark.active{background:var(--genspark);}
+  .fbtn.copilot.active{background:var(--copilot);}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding:40px 0 20px;}
+  .timeline::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line);}
+  .period{position:relative;margin:48px 0 20px;padding-left:36px;}
+  .period:first-child{margin-top:0;}
+  .period h2{font-size:22px;font-weight:800;}
+  .period .psub{font-size:13px;color:var(--sub);}
+  .period::before{content:"";position:absolute;left:0;top:10px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);}
+
+  .event{position:relative;margin:14px 0;padding:14px 18px 14px 36px;border:1px solid var(--line);border-radius:12px;margin-left:36px;transition:.15s;background:#fff;}
+  .event:hover{border-color:#ccc;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+  .event::before{content:"";position:absolute;left:-33px;top:24px;width:10px;height:10px;border-radius:50%;background:var(--dot,#999);box-shadow:0 0 0 3px #fff;}
+  .event .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+  .date{font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;}
+  .tag{font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px;letter-spacing:.02em;}
+  .etitle{font-size:15px;font-weight:700;}
+  .edesc{font-size:13px;color:var(--sub);margin-top:2px;}
+
+  .event[data-co="openai"]{--dot:var(--openai);} .tag.openai{background:var(--openai);}
+  .event[data-co="google"]{--dot:var(--google);} .tag.google{background:var(--google);}
+  .event[data-co="claude"]{--dot:var(--claude);} .tag.claude{background:var(--claude);}
+  .event[data-co="manus"]{--dot:var(--manus);} .tag.manus{background:var(--manus);}
+  .event[data-co="genspark"]{--dot:var(--genspark);} .tag.genspark{background:var(--genspark);}
+  .event[data-co="copilot"]{--dot:var(--copilot);} .tag.copilot{background:var(--copilot);}
+
+  .event.big{border-width:2px;border-color:var(--dot);background:linear-gradient(0deg,rgba(0,0,0,.012),rgba(0,0,0,.012));}
+  .event.big .etitle{font-size:17px;}
+  .badge{font-size:10px;font-weight:800;border-radius:4px;padding:2px 6px;background:#111;color:#fff;letter-spacing:.05em;}
+
+  .event.hidden{display:none;}
+
+  /* FABLE SPOTLIGHT */
+  .fable{margin:56px 0;border:2px solid var(--claude);border-radius:20px;padding:40px 32px;position:relative;overflow:hidden;}
+  .fable::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% -10%,rgba(217,119,87,.12),transparent);pointer-events:none;}
+  .fable .fkicker{font-size:12px;font-weight:800;letter-spacing:.25em;color:var(--claude);margin-bottom:10px;}
+  .fable h2{font-size:clamp(24px,4vw,36px);font-weight:800;margin-bottom:8px;}
+  .fable .fsub{color:var(--sub);font-size:14px;margin-bottom:24px;}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;}
+  .fcard h3{font-size:14px;font-weight:800;margin-bottom:6px;color:var(--claude);}
+  .fcard p{font-size:13px;color:#444;}
+  .fnote{margin-top:20px;font-size:12px;color:var(--sub);}
+
+  /* INSIGHT */
+  .insight{padding:8px 0 40px;}
+  .insight h2{font-size:20px;font-weight:800;margin-bottom:12px;}
+  .insight p{font-size:14px;color:#444;max-width:760px;margin-bottom:10px;}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:12px;color:var(--sub);}
+  @media(max-width:600px){
+    .event{margin-left:28px;padding-left:24px;}
+    .event::before{left:-25px;}
+    .period{padding-left:30px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">AI Evolution Timeline — 2025.01 → 2026.06</div>
+    <h1>たった18ヶ月で、AIはここまで変わった。<br>そして今日、<span class="grad">Claude Fable 5</span> が登場した。</h1>
+    <p class="lead">OpenAI・Google Gemini・Anthropic Claude・Microsoft Copilot・Manus・Gensparkの主要アップデートを時系列で整理。「チャットAI」が「自律エージェント」になり、ついに従来の最上位（Opus）を超える新ティア「Mythosクラス」が一般公開されるまでの記録。</p>
+  </div>
+</header>
+
+<section class="wrap stats">
+  <div class="stat"><div class="num">18ヶ月</div><div class="lbl">この期間に起きた変化の全て</div></div>
+  <div class="stat"><div class="num">10回超</div><div class="lbl">Claudeのフラッグシップ更新回数（3.7 → Fable 5）</div></div>
+  <div class="stat"><div class="num">2社</div><div class="lbl">ゼロから誕生しユニコーン級になったAIエージェント企業（Manus・Genspark）</div></div>
+  <div class="stat"><div class="num">NEW</div><div class="lbl">Opusの上に新設された「Mythosクラス」ティア（2026.6.10）</div></div>
+</section>
+
+<div class="wrap">
+  <div class="filters" id="filters">
+    <button class="fbtn all active" data-f="all">すべて</button>
+    <button class="fbtn openai" data-f="openai">OpenAI</button>
+    <button class="fbtn google" data-f="google">Google / Gemini</button>
+    <button class="fbtn claude" data-f="claude">Anthropic / Claude</button>
+    <button class="fbtn copilot" data-f="copilot">Microsoft Copilot</button>
+    <button class="fbtn manus" data-f="manus">Manus</button>
+    <button class="fbtn genspark" data-f="genspark">Genspark</button>
+  </div>
+
+  <div class="timeline">
+
+    <div class="period"><h2>2025年 1月〜3月</h2><div class="psub">「エージェント元年」の幕開け — AIが"作業を代行"し始める</div></div>
+
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.01.23</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">Operator 公開（ブラウザ操作エージェント）</div>
+      <div class="edesc">AIが自分でブラウザを操作して予約・購入などを代行。「見るAI」から「動くAI」へ。</div>
+    </div>
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.02.02</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">Deep Research 公開</div>
+      <div class="edesc">数十分かけてWebを自律調査しレポートを作成。人間のリサーチ業務を初めて本格代替。</div>
+    </div>
+    <div class="event" data-co="claude">
+      <div class="meta"><span class="date">2025.02.24</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Claude 3.7 Sonnet ＋ Claude Code 発表</div>
+      <div class="edesc">世界初のハイブリッド推論モデル。後にAIコーディングの代名詞となるClaude Codeはここから始まった。</div>
+    </div>
+    <div class="event big" data-co="manus">
+      <div class="meta"><span class="date">2025.03.06</span><span class="tag manus">Manus</span><span class="badge">話題沸騰</span></div>
+      <div class="etitle">Manus ローンチ — 「汎用AIエージェント」が世界的バズに</div>
+      <div class="edesc">招待制ベータのデモ動画が20時間で100万再生。招待コードが数十万円で転売される社会現象に。</div>
+    </div>
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.03.25</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">GPT-4o 画像生成 — 「ジブリ風」世界的ブーム</div>
+      <div class="edesc">誰でも高品質な画像が作れるように。1週間でユーザーが急増しサーバーが悲鳴を上げた。</div>
+    </div>
+    <div class="event" data-co="google">
+      <div class="meta"><span class="date">2025.03.25</span><span class="tag google">Gemini</span></div>
+      <div class="etitle">Gemini 2.5 Pro 発表 — Googleが首位奪還</div>
+      <div class="edesc">LMArenaで一気に1位へ。「GoogleはAIで出遅れた」という評価を覆した転換点。</div>
+    </div>
+
+    <div class="period"><h2>2025年 4月〜6月</h2><div class="psub">各社が一斉に「エージェント化」へ舵を切る</div></div>
+
+    <div class="event big" data-co="genspark">
+      <div class="meta"><span class="date">2025.04</span><span class="tag genspark">Genspark</span></div>
+      <div class="etitle">Super Agent ローンチ — 検索からエージェントへ全面転換</div>
+      <div class="edesc">電話をかけ、スライドを作り、動画を生成する自律エージェント。以後、AIシート・AIドライブ・AIブラウザを毎月のように追加。</div>
+    </div>
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.04.16</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">o3 / o4-mini 公開 — 推論モデルが道具を使い始める</div>
+      <div class="edesc">画像を見ながら考え、検索やコード実行を自律的に組み合わせる推論モデル。</div>
+    </div>
+    <div class="event big" data-co="claude">
+      <div class="meta"><span class="date">2025.05.22</span><span class="tag claude">Claude</span><span class="badge">世代交代</span></div>
+      <div class="etitle">Claude 4（Opus 4 / Sonnet 4）発表・Claude Code 正式版</div>
+      <div class="edesc">「世界最高のコーディングモデル」。数時間動き続けるエージェント性能で開発現場の標準に。</div>
+    </div>
+    <div class="event" data-co="google">
+      <div class="meta"><span class="date">2025.05.20</span><span class="tag google">Gemini</span></div>
+      <div class="etitle">Google I/O 2025 — Veo 3・Flow・AIモード検索</div>
+      <div class="edesc">音声付き動画生成Veo 3が世界に衝撃。検索自体がAIで再発明され始める。</div>
+    </div>
+    <div class="event" data-co="copilot">
+      <div class="meta"><span class="date">2025.05.19</span><span class="tag copilot">Copilot</span></div>
+      <div class="etitle">Microsoft Build 2025 — 「エージェンティックWeb」構想</div>
+      <div class="edesc">GitHub Copilotにコーディングエージェント搭載。企業内エージェント基盤への布石。</div>
+    </div>
+    <div class="event" data-co="genspark">
+      <div class="meta"><span class="date">2025.06.10</span><span class="tag genspark">Genspark</span></div>
+      <div class="etitle">AIブラウザ公開（Super Agent内蔵・700以上のツール連携）</div>
+      <div class="edesc">AIシート（5/8）、AIドライブ（5/15）、AIセクレタリー（6/4）と怒涛のリリース連打。</div>
+    </div>
+
+    <div class="period"><h2>2025年 7月〜9月</h2><div class="psub">GPT-5登場。「賢さ」の競争が次の次元へ</div></div>
+
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.07.17</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">ChatGPT Agent 公開</div>
+      <div class="edesc">OperatorとDeep Researchを統合。仮想PCを持ち、調査からスライド作成まで一気通貫で実行。</div>
+    </div>
+    <div class="event" data-co="copilot">
+      <div class="meta"><span class="date">2025.07.28</span><span class="tag copilot">Copilot</span></div>
+      <div class="etitle">Edgeに「Copilotモード」搭載 — AIブラウザ戦争に参戦</div>
+      <div class="edesc">画面を見ながら質問でき、複数ステップのタスクを代行するブラウザへ。</div>
+    </div>
+    <div class="event big" data-co="openai">
+      <div class="meta"><span class="date">2025.08.07</span><span class="tag openai">OpenAI</span><span class="badge">世代交代</span></div>
+      <div class="etitle">GPT-5 発表 — 無料ユーザーにも即日開放</div>
+      <div class="edesc">速い応答と深い推論を自動で切り替える統合システム。Microsoftは同日Copilot全製品に搭載。</div>
+    </div>
+    <div class="event" data-co="copilot">
+      <div class="meta"><span class="date">2025.08.28</span><span class="tag copilot">Copilot</span></div>
+      <div class="etitle">MAI-1 / MAI-Voice-1 発表 — Microsoft初の自社モデル</div>
+      <div class="edesc">OpenAI依存からの脱却を開始。後にMAIスーパーインテリジェンスチームを設立。</div>
+    </div>
+    <div class="event" data-co="google">
+      <div class="meta"><span class="date">2025.08.26</span><span class="tag google">Gemini</span></div>
+      <div class="etitle">Nano Banana（Gemini 2.5 Flash Image）が大バズ</div>
+      <div class="edesc">キャラクターの一貫性を保つ画像編集が話題になり、Geminiアプリのユーザーが爆増。</div>
+    </div>
+    <div class="event" data-co="claude">
+      <div class="meta"><span class="date">2025.09.29</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Claude Sonnet 4.5 ＋ Agent SDK 公開</div>
+      <div class="edesc">30時間以上自律稼働するコーディング性能。誰もがClaude Code級のエージェントを作れるSDKも公開。</div>
+    </div>
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.09.30</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">Sora 2 ＋ Soraアプリ公開</div>
+      <div class="edesc">音声同期付きの高精度動画生成。SNS型アプリとして公開され一時App Store1位に。</div>
+    </div>
+
+    <div class="period"><h2>2025年 10月〜12月</h2><div class="psub">モデル更新が「数ヶ月おき」から「数週間おき」に加速</div></div>
+
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.10.06</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">DevDay 2025 — AgentKit・Apps in ChatGPT</div>
+      <div class="edesc">ChatGPTがアプリのプラットフォームに。10/21にはAIブラウザ「Atlas」も公開。</div>
+    </div>
+    <div class="event" data-co="claude">
+      <div class="meta"><span class="date">2025.10.15</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Claude Haiku 4.5 — 小型モデルが半年前の最上位に並ぶ</div>
+      <div class="edesc">5ヶ月前のフラッグシップ(Sonnet 4)級の性能を1/3のコストで。進化スピードの象徴。</div>
+    </div>
+    <div class="event" data-co="manus">
+      <div class="meta"><span class="date">2025.10.16</span><span class="tag manus">Manus</span></div>
+      <div class="etitle">Manus 1.5 — タスク完了が約4倍高速に</div>
+      <div class="edesc">無制限コンテキスト、ワンプロンプトでのフルスタックアプリ構築に対応。</div>
+    </div>
+    <div class="event big" data-co="google">
+      <div class="meta"><span class="date">2025.11.18</span><span class="tag google">Gemini</span><span class="badge">世代交代</span></div>
+      <div class="etitle">Gemini 3 Pro ＋ Antigravity 発表</div>
+      <div class="edesc">主要ベンチマークを軒並み塗り替え。エージェント開発環境Antigravityも同時公開。11/20にはNano Banana Proも。</div>
+    </div>
+    <div class="event" data-co="genspark">
+      <div class="meta"><span class="date">2025.11.20</span><span class="tag genspark">Genspark</span></div>
+      <div class="etitle">$275Mシリーズ B調達 — ユニコーンに</div>
+      <div class="edesc">Super Agentローンチからわずか7ヶ月。ARRは翌春$250Mを突破。</div>
+    </div>
+    <div class="event" data-co="claude">
+      <div class="meta"><span class="date">2025.11.24</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Claude Opus 4.5 — 実務作業の自動化が本格化</div>
+      <div class="edesc">コーディングに加え、スプレッドシート作成などのオフィス業務性能が大幅向上。</div>
+    </div>
+    <div class="event" data-co="manus">
+      <div class="meta"><span class="date">2025.12</span><span class="tag manus">Manus</span></div>
+      <div class="etitle">MetaがManusを買収（推定$2-3B）</div>
+      <div class="edesc">ローンチからわずか9ヶ月での大型買収。エージェント市場の価値を証明。</div>
+    </div>
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2025.11〜12</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">GPT-5.1 → GPT-5.2 と矢継ぎ早にアップデート</div>
+      <div class="edesc">GPT-5からわずか3〜4ヶ月で2回の更新。Copilotにも即日搭載。</div>
+    </div>
+    <div class="event" data-co="google">
+      <div class="meta"><span class="date">2025.12.17</span><span class="tag google">Gemini</span></div>
+      <div class="etitle">Gemini 3 Flash がアプリの新デフォルトに</div>
+      <div class="edesc">「最速クラス」のモデルが前世代フラッグシップを超える性能で標準化。</div>
+    </div>
+
+    <div class="period"><h2>2026年 1月〜4月</h2><div class="psub">AIが「同僚」になる — 長時間・自律ワークの時代</div></div>
+
+    <div class="event big" data-co="claude">
+      <div class="meta"><span class="date">2026.01</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Cowork ローンチ — 非エンジニア向け自律ワークスペース</div>
+      <div class="edesc">ファイル整理・調査・資料作成をデスクトップで任せられる。「AIに作業を依頼する」が日常に。</div>
+    </div>
+    <div class="event" data-co="claude">
+      <div class="meta"><span class="date">2026.02</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Opus 4.6（2/5）・Sonnet 4.6（2/17）、Excel/PowerPoint連携</div>
+      <div class="edesc">2週間間隔でのモデル更新。Officeアプリ内でClaudeがピボットテーブルまで操作。</div>
+    </div>
+    <div class="event" data-co="copilot">
+      <div class="meta"><span class="date">2026.02〜03</span><span class="tag copilot">Copilot</span></div>
+      <div class="etitle">M365 Copilot Wave 3 — Office全アプリがエージェント化</div>
+      <div class="edesc">Word/Excel/PowerPointに自律機能を統合。AnthropicのClaudeを採用した長時間タスク機能「Cowork」も搭載し、マルチモデル時代へ。</div>
+    </div>
+    <div class="event" data-co="manus">
+      <div class="meta"><span class="date">2026.03.16</span><span class="tag manus">Manus</span></div>
+      <div class="etitle">Manus デスクトップアプリ公開</div>
+      <div class="edesc">ブラウザを超え、PC上の作業全般を代行するエージェントへ。</div>
+    </div>
+    <div class="event" data-co="genspark">
+      <div class="meta"><span class="date">2026.04.08</span><span class="tag genspark">Genspark</span></div>
+      <div class="etitle">AI Workspace 4.0 — 会議のリアルタイム翻訳まで対応</div>
+      <div class="edesc">検索エンジンから「オールインワンAIワークスペース」への変貌が完成。</div>
+    </div>
+    <div class="event" data-co="openai">
+      <div class="meta"><span class="date">2026.04.23</span><span class="tag openai">OpenAI</span></div>
+      <div class="etitle">GPT-5.5 発表 — OpenAIの現行最上位</div>
+      <div class="edesc">コーディング・リサーチ・データ分析を高速化。2月にはGPT-4o等の旧世代を一斉引退させ世代交代を完了。</div>
+    </div>
+    <div class="event" data-co="claude">
+      <div class="meta"><span class="date">2026.04.16</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Claude Opus 4.7 — Routinesでコーディング自動化</div>
+      <div class="edesc">スケジュール実行・イベント駆動でClaude Codeが勝手に働く時代に。</div>
+    </div>
+
+    <div class="period"><h2>2026年 5月〜6月</h2><div class="psub">そして「Opusの上」が現れた</div></div>
+
+    <div class="event" data-co="google">
+      <div class="meta"><span class="date">2026.05.19</span><span class="tag google">Gemini</span></div>
+      <div class="etitle">Google I/O 2026 — Gemini 3.5 Flash・Gemini Omni</div>
+      <div class="edesc">Flash級の速度でフラッグシップ級の知能。動画から何でも生成するOmniは物理法則まで理解。</div>
+    </div>
+    <div class="event" data-co="claude">
+      <div class="meta"><span class="date">2026.05.28</span><span class="tag claude">Claude</span></div>
+      <div class="etitle">Claude Opus 4.8 — Opus系の完成形</div>
+      <div class="edesc">この時点での一般公開最強モデル。しかし、わずか13日後…</div>
+    </div>
+    <div class="event big" data-co="claude">
+      <div class="meta"><span class="date">2026.06.10</span><span class="tag claude">Claude</span><span class="badge">本日発表</span></div>
+      <div class="etitle">Claude Fable 5 / Mythos 5 発表 — 新ティア「Mythosクラス」誕生</div>
+      <div class="edesc">Opusの上位に位置する初の一般公開モデル。詳細は下記スポットライトへ ↓</div>
+    </div>
+
+  </div>
+
+  <!-- FABLE 5 SPOTLIGHT -->
+  <section class="fable" id="fable5">
+    <div class="fkicker">SPOTLIGHT — 2026.06.10</div>
+    <h2>Claude Fable 5 は何がすごいのか</h2>
+    <p class="fsub">18ヶ月の進化競争の、現時点での到達点。</p>
+    <div class="fgrid">
+      <div class="fcard">
+        <h3>① Opusの「上」という新次元</h3>
+        <p>これまで各社の最上位は「フラッグシップの改良」だった。Fable 5はOpusの上に新設された「Mythosクラス」という新ティアの初の一般公開モデル。Anthropicが一般提供してきたどのモデルの能力も超える。</p>
+      </div>
+      <div class="fcard">
+        <h3>② 全方位での最高性能</h3>
+        <p>ソフトウェアエンジニアリング、ナレッジワーク、画像理解、科学研究など幅広い領域で例外的な性能。「コーディングに強い」ではなく「全部に強い」。</p>
+      </div>
+      <div class="fcard">
+        <h3>③ 安全性と能力の両立という新しい設計</h3>
+        <p>同一モデルから、安全装置付きの「Fable 5」（一般向け）と、承認組織限定の「Mythos 5」を提供。高リスク領域のみOpus 4.8が応答する仕組みで、発動はセッションの5%未満。能力を落とさず安全性を確保する初のアプローチ。</p>
+      </div>
+      <div class="fcard">
+        <h3>④ 進化スピードの証明</h3>
+        <p>Claude 3.7（2025年2月）からわずか16ヶ月で10回以上のフラッグシップ更新を経てFable 5へ。Opus 4.8からはわずか13日。モデルの世代交代は「年単位」から「週単位」になった。</p>
+      </div>
+    </div>
+    <p class="fnote">価格: 入力$10 / 出力$50（100万トークンあたり）。Pro・Max・Team・Enterpriseプランで提供。Mythos 5は米政府と連携したProject Glasswingを通じ、サイバー防御組織等に限定提供。</p>
+  </section>
+
+  <section class="insight">
+    <h2>この18ヶ月で何が変わったのか（3行まとめ）</h2>
+    <p><strong>1. AIは「答える」から「働く」へ。</strong> 2025年初頭のOperator・Manusに始まり、いまやAIはブラウザ・PC・Officeを自分で操作し、数十時間の作業を自律遂行する。</p>
+    <p><strong>2. 進化の周期が10分の1に。</strong> かつて年1回だったモデル世代交代は、いまや数週間ごと。小型モデルが半年前の最上位を超える「追い越し」が常態化した。</p>
+    <p><strong>3. そして天井が外れた。</strong> Claude Fable 5は「最上位（Opus）のさらに上」という新カテゴリを開いた。この競争はまだ加速している。</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    作成日: 2026年6月10日 ｜ 出典: 各社公式発表（OpenAI / Google / Anthropic / Microsoft / Manus / Genspark）および報道（CNBC, TechCrunch ほか）に基づく ｜ 日付は現地時間ベースのため日本時間と前後する場合があります
+  </div>
+</footer>
+
+<script>
+  const btns=document.querySelectorAll('.fbtn');
+  const events=document.querySelectorAll('.event');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const f=b.dataset.f;
+    events.forEach(e=>{
+      e.classList.toggle('hidden', f!=='all' && e.dataset.co!==f);
+    });
+  }));
+</script>
+</body>
+</html>
